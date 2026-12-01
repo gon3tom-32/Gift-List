@@ -83,7 +83,7 @@ export function GiftCard({
   const sharedLine = sharedText(gift, recipients ?? [], viewerId);
   return (
     <article className={`gift-card${wiggle ? ' wiggle' : ''}${gift.status === 'given' ? ' is-given' : ''}`}>
-      <GiftPhoto path={gift.photo_path} alt="" onAdd={gift.photo_path ? undefined : onOpen} />
+      <GiftPhoto path={gift.photo_path} alt="" zoomName={gift.name} onAdd={gift.photo_path ? undefined : onOpen} />
       <div className="gift-body">
         <div className="gift-top">
           <span className="gift-badges">
