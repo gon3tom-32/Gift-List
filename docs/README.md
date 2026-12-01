@@ -27,3 +27,4 @@ These exist in the app but do not have their own page yet:
 - [themes.md](themes.md): Classic and Hawaiian Christmas looks, switched in Settings.
 - [quick-add.md](quick-add.md): add a gift with person, price and picture in one step.
 - [receipts.md](receipts.md): receipt photos on gifts, one receipt for several gifts, paid amounts in quick add.
+- [photo-viewer.md](photo-viewer.md): tap a gift picture to see it full size.

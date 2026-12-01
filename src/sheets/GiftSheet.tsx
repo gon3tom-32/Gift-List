@@ -269,7 +269,7 @@ export function GiftSheet({
       </section>
 
       <PhotoPicker
-        preview={<GiftPhoto path={gift.photo_path} alt={gift.name} />}
+        preview={<GiftPhoto path={gift.photo_path} alt={gift.name} zoomName={gift.name} />}
         hasPhoto={Boolean(gift.photo_path)}
         busy={photoBusy}
         onPick={(f) => void setPhoto(f)}
