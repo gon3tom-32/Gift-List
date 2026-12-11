@@ -6,6 +6,7 @@ import { formatCents, type Cents } from '../lib/money';
 import { Icon, type IconName } from '../components/Icon';
 import { Sheet } from '../components/Sheet';
 import { MoneyField, TextField } from '../components/Fields';
+import { DeleteAccount } from '../components/DeleteAccount';
 import { Avatar } from '../components/Avatar';
 import { PhotoPicker } from '../components/PhotoPicker';
 import { deletePhoto, uploadPhoto } from '../lib/photos';
@@ -175,7 +176,7 @@ export function SettingsSheet({ onClose, view = 'menu' }: { onClose: () => void;
     shortcut: 'Share a gift from any shop',
     widget: 'Countdown on your Home Screen',
     password: 'Sign in with email and password',
-    account: 'Download your list',
+    account: 'Download your list, or delete your account',
     look: THEME_LABELS[theme],
   };
   const rows: { id: Exclude<SettingsView, 'menu'>; icon: IconName }[] = [
@@ -466,6 +467,7 @@ export function SettingsSheet({ onClose, view = 'menu' }: { onClose: () => void;
           >
             Download my list (CSV)
           </button>
+          <DeleteAccount />
         </section>
       )}
 

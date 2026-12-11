@@ -7,6 +7,7 @@ Anyone with the link can make their own list. Each list is private to the person
 - First sign-in lands on the Welcome screen (`src/screens/Setup.tsx`). It calls `create_household` and creates the starter groups the person picked (`src/lib/starters.ts`).
 - Lists are separated by row-level security: every policy uses `is_household_member(household_id)`. `supabase/tests/rls_test.sql` proves a stranger sees nothing.
 - One list per person: `create_household` refuses with "You already have a list." if the caller is already a member.
+- After deleting an account (see `account-deletion.md`) the same email can sign up again and start a new list.
 
 ## Limits per list
 Enforced by before-insert triggers in `supabase/migrations/0008_limits.sql`. The app shows the database message in a toast.

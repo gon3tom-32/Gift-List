@@ -659,6 +659,56 @@ end $$;
 
 reset role;
 
+-- Account deletion --------------------------------------------------------------
+-- A signed-in person still can't rewrite who added a gift
+set local role authenticated;
+select set_config('request.jwt.claims',
+  json_build_object('sub', (select v from t_ids where k = 'alice'),
+                    'email', 'alice@rls-test.example', 'role', 'authenticated')::text, true);
+create temp table t_gift on commit drop as
+  select id, created_by from gifts where household_id = (select v from t_ids where k = 'home') order by created_at limit 1;
+grant all on t_gift to authenticated;
+update gifts set created_by = (select v from t_ids where k = 'bob') where id = (select id from t_gift);
+do $$
+begin
+  if (select created_by from gifts where id = (select id from t_gift)) is distinct from (select created_by from t_gift) then
+    raise exception 'FAIL: a signed-in person changed who added a gift';
+  end if;
+end $$;
+reset role;
+
+-- Deleting one partner's login keeps the list and the gifts, and clears who added them
+do $$
+declare before_gifts int;
+begin
+  select count(*) into before_gifts from gifts where household_id = (select v from t_ids where k = 'home');
+  delete from auth.users where id = (select v from t_ids where k = 'bob');
+  if (select count(*) from gifts where household_id = (select v from t_ids where k = 'home')) <> before_gifts then
+    raise exception 'FAIL: deleting a login removed gifts';
+  end if;
+  if exists (select 1 from gifts where created_by = (select v from t_ids where k = 'bob') or updated_by = (select v from t_ids where k = 'bob')) then
+    raise exception 'FAIL: a deleted login is still on gifts';
+  end if;
+  if exists (select 1 from household_members where user_id = (select v from t_ids where k = 'bob')) then
+    raise exception 'FAIL: a deleted login is still a member';
+  end if;
+  if not exists (select 1 from households where id = (select v from t_ids where k = 'home')) then
+    raise exception 'FAIL: the list was removed when one partner left';
+  end if;
+end $$;
+
+-- The last person leaving: the list, its gifts and receipts go with it
+do $$
+begin
+  delete from households where id = (select v from t_ids where k = 'home');
+  delete from auth.users where id = (select v from t_ids where k = 'alice');
+  if exists (select 1 from gifts where household_id = (select v from t_ids where k = 'home'))
+     or exists (select 1 from people where household_id = (select v from t_ids where k = 'home'))
+     or exists (select 1 from household_members where household_id = (select v from t_ids where k = 'home')) then
+    raise exception 'FAIL: rows were left behind after the list was deleted';
+  end if;
+end $$;
+
 select 'ALL RLS TESTS PASSED' as result;
 
 rollback;

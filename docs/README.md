@@ -28,3 +28,4 @@ These exist in the app but do not have their own page yet:
 - [quick-add.md](quick-add.md): add a gift with person, price and picture in one step.
 - [receipts.md](receipts.md): receipt photos on gifts, one receipt for several gifts, paid amounts in quick add.
 - [photo-viewer.md](photo-viewer.md): tap a gift picture to see it full size.
+- [account-deletion.md](account-deletion.md): delete your account; partner keeps the list, or the list is deleted.
