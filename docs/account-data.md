@@ -17,3 +17,5 @@ Tests: `src/lib/exportCsv.test.ts`.
 
 ## Account deletion
 Not built yet; this page will be extended when it is.
+
+Deleting your account is covered in [account-deletion.md](account-deletion.md).
